@@ -6,45 +6,6 @@ An intermediate-level undergraduate Machine Learning project for Electronics and
 
 ---
 
-## Project Structure
-
-```text
-IoT SENSOR ANOMALY DETECTION USING MACHINE LEARNING/
-├── dataset/
-│   ├── raw_data.csv                     # UCI AI4I 2020 Predictive Maintenance (10,000 x 14)
-│   └── processed_data.csv               # Leak-free chronologically split & standardized dataset
-├── notebooks/
-│   ├── 01_data_exploration.ipynb        # Phase 2: EDA & visualizations
-│   ├── 02_data_preprocessing.ipynb      # Phase 3: Cleaning, chronological split, scaling
-│   ├── 03_model_training.ipynb          # Phase 4: Isolation Forest, One-Class SVM, LOF
-│   └── 04_model_evaluation.ipynb        # Phase 5 & 6: Metrics, comparison, optimization
-├── models/
-│   ├── isolation_forest.pkl             # Trained Isolation Forest
-│   ├── one_class_svm.pkl                # Trained One-Class SVM (baseline)
-│   ├── one_class_svm_optimized.pkl      # Trained One-Class SVM (validation-tuned)
-│   ├── lof.pkl                          # Trained Local Outlier Factor (novelty=True)
-│   └── scaler.pkl                       # Train-fitted StandardScaler
-├── src/
-│   ├── __init__.py
-│   ├── preprocessing.py                 # Loading, cleaning, chronological split, scaling
-│   ├── anomaly_detection.py             # Training, inference, tuning, joblib persistence
-│   └── evaluation.py                    # Metrics, bootstrap CI, slice recall, plots, report
-├── dashboard/
-│   └── app.py                           # Interactive Streamlit + Plotly monitoring dashboard
-├── results/
-│   ├── figures/                         # 12 publication-quality EDA & evaluation PNGs
-│   ├── model_comparison.csv             # Held-out test metrics comparison table
-│   └── evaluation_report.txt            # Detailed Phase 5 & 6 evaluation summary
-├── docs/
-│   └── project_report.md                # Complete 16-section IEEE-cited academic report
-├── tests/
-│   └── test_pipeline.py                 # Phase 8 automated unit, artifact & dashboard tests
-├── requirements.txt
-└── README.md
-```
-
----
-
 ## Dataset Summary
 
 - **Dataset:** [UCI AI4I 2020 Predictive Maintenance Dataset](https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset) (UCI ID 601, Matzka 2020)
