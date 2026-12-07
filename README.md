@@ -46,13 +46,13 @@ pip install -r requirements.txt
 streamlit run dashboard/app.py
 ```
 
-### 4. Run Test Suite 
+### 3. Run Test Suite 
 ```powershell
 pytest -v tests/test_pipeline.py
 ```
 
 ---
 
-## Technical Report
+## Report
 
 The complete 16-section English academic report with IEEE references is available in [`docs/project_report.md`](docs/project_report.md).
