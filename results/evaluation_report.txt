@@ -1,0 +1,53 @@
+==============================================================================
+IoT SENSOR ANOMALY DETECTION - MODEL EVALUATION & OPTIMIZATION REPORT
+Dataset: UCI AI4I 2020 Predictive Maintenance (Chronological 75/25 Split)
+Train: UDI 1-7,500 (n=7,500) | Held-out Test: UDI 7,501-10,000 (n=2,500)
+==============================================================================
+
+1. MODEL PERFORMANCE COMPARISON TABLE
+------------------------------------------------------------------------------
+                    Model  Precision  Recall  F1-Score  ROC-AUC  PR-AUC  TP  FP  FN   TN  Train Time (s)  Inference Time (s)
+         Isolation Forest     0.2889  0.2364    0.2600   0.9083  0.1988  13  32  42 2413          0.1728              0.0305
+            One-Class SVM     0.2500  0.4909    0.3313   0.8858  0.3496  27  81  28 2364          0.0910              0.0954
+     Local Outlier Factor     0.0556  0.5091    0.1002   0.7572  0.0952  28 476  27 1969          0.0794              0.0541
+One-Class SVM (Optimized)     0.3214  0.4909    0.3885   0.9369  0.3391  27  57  28 2388          0.1348              0.1118
+
+2. 95% BOOTSTRAP CONFIDENCE INTERVALS FOR F1-SCORE (500 RESAMPLES)
+------------------------------------------------------------------------------
+  - Isolation Forest            : 95% CI = [0.1355, 0.3763]
+  - One-Class SVM               : 95% CI = [0.2313, 0.4165]
+  - Local Outlier Factor        : 95% CI = [0.0647, 0.1334]
+  - One-Class SVM (Optimized)   : 95% CI = [0.2824, 0.4895]
+
+3. COMPARATIVE ANALYSIS OF THE THREE BASELINE ALGORITHMS
+------------------------------------------------------------------------------
+- Best Overall Baseline (F1-Score & PR-AUC): One-Class SVM (F1=0.3313, PR-AUC=0.3496, ROC-AUC=0.8858).
+- Highest Recall: Local Outlier Factor (Recall=0.5091, detecting 28 of 55 failures).
+- Most False Positives: Local Outlier Factor (FP=476, FPR=0.1947, Precision=0.0556).
+- Most Computationally Efficient: Local Outlier Factor (Total Time=0.1335s; Train=0.0794s, Inference=0.0541s).
+- Why Accuracy Alone Is Misleading: Because only 2.20% (55/2,500) of test samples are failures, a trivial model predicting all-normal would achieve 97.80% accuracy with 0.0000 Recall and 0.0000 F1-Score.
+- Suitability for IoT Sensor Anomaly Detection: One-Class SVM (especially after hyperparameter optimization) provides the strongest Precision-Recall balance and highest overall F1-Score and ROC-AUC on this 5-channel industrial sensor stream, while Isolation Forest offers a strong fast-execution alternative when low compute latency is prioritized.
+
+4. PHASE 6: HYPERPARAMETER OPTIMIZATION SUMMARY (ONE-CLASS SVM)
+------------------------------------------------------------------------------
+Tuning Protocol: Leak-free chronological validation split inside training data
+  - Inner Train: 6000 samples (UDI 1-6000)
+  - Validation : 1500 samples (UDI 6001-7500, 29 anomalies)
+  - Original Parameters : kernel='rbf', nu=0.04, gamma='scale'
+  - Optimized Parameters: kernel='rbf', nu=0.06, gamma=0.1
+  - Held-Out Test Comparison (Before -> After Optimization):
+      Precision : 0.2500 -> 0.3214 (+0.0714)
+      Recall    : 0.4909 -> 0.4909 (+0.0000)
+      F1-Score  : 0.3313 -> 0.3885 (+0.0572)
+      ROC-AUC   : 0.8858 -> 0.9369 (+0.0511)
+      PR-AUC    : 0.3496 -> 0.3391 (-0.0105)
+      FP Count  : 81 -> 57 (-24)
+
+5. SLICE-BASED ERROR ANALYSIS BY PHYSICAL FAILURE MODE (TEST SET)
+------------------------------------------------------------------------------
+Failure Mode  Test Count  Isolation Forest Detected  Isolation Forest Recall  One-Class SVM Detected  One-Class SVM Recall  Local Outlier Factor Detected  Local Outlier Factor Recall  One-Class SVM (Optimized) Detected  One-Class SVM (Optimized) Recall
+         TWF          13                          2                   0.1538                       6                0.4615                              4                       0.3077                                   4                            0.3077
+         HDF           0                          0                      NaN                       0                   NaN                              0                          NaN                                   0                               NaN
+         PWF          16                          6                   0.3750                      12                0.7500                             10                       0.6250                                  13                            0.8125
+         OSF          28                          6                   0.2143                      13                0.4643                             16                       0.5714                                  14                            0.5000
+         RNF           1                          0                   0.0000                       0                0.0000                              1                       1.0000                                   0                            0.0000
