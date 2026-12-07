@@ -9,17 +9,13 @@ An intermediate-level undergraduate Machine Learning project for Electronics and
 ## Dataset Summary
 
 - **Dataset:** [UCI AI4I 2020 Predictive Maintenance Dataset](https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset) (UCI ID 601, Matzka 2020)
-- **Samples:** `10,000` sequential industrial sensor readings (`0` missing values, `0` duplicates)
+- **Samples:** `10,000` sequential industrial sensor readings 
 - **Model Input Features (5):**
   1. `Air temperature [K]`
   2. `Process temperature [K]`
   3. `Rotational speed [rpm]`
   4. `Torque [Nm]`
   5. `Tool wear [min]`
-- **Ground-Truth Label (Evaluation Only):** `Machine failure` (`9,661` Normal [`96.61%`], `339` Anomalies [`3.39%`])
-- **Chronological Split:** `UDI 1–7,500` Train (`7,500` rows, unlabeled during fitting) | `UDI 7,501–10,000` Held-Out Test (`2,500` rows, `55` failures [`2.20%`])
-
----
 
 ## Key Experimental Results (Held-Out Test Set: `UDI 7,501–10,000`)
 
@@ -45,15 +41,12 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-### 2. Run the Jupyter Notebooks (in order)
-Execute `notebooks/01_data_exploration.ipynb` → `02_data_preprocessing.ipynb` → `03_model_training.ipynb` → `04_model_evaluation.ipynb` in VS Code or Jupyter Lab.
-
-### 3. Launch the Interactive Streamlit Dashboard
+### 2. Launch the Streamlit Dashboard
 ```powershell
 streamlit run dashboard/app.py
 ```
 
-### 4. Run the Automated Test Suite (Phase 8)
+### 4. Run Test Suite 
 ```powershell
 pytest -v tests/test_pipeline.py
 ```
